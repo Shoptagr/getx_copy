@@ -81,21 +81,17 @@ class GetModalBottomSheetRoute<T> extends PopupRoute<T> {
     Widget bottomSheet = MediaQuery.removePadding(
       context: context,
       removeTop: removeTop,
-      child: Padding(
-        padding:
-            EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-        child: _GetModalBottomSheet<T>(
-          route: this,
-          backgroundColor: backgroundColor ??
-              sheetTheme.modalBackgroundColor ??
-              sheetTheme.backgroundColor,
-          elevation:
-              elevation ?? sheetTheme.modalElevation ?? sheetTheme.elevation,
-          shape: shape,
-          clipBehavior: clipBehavior,
-          isScrollControlled: isScrollControlled,
-          enableDrag: enableDrag,
-        ),
+      child: _GetModalBottomSheet<T>(
+        route: this,
+        backgroundColor: backgroundColor ??
+            sheetTheme.modalBackgroundColor ??
+            sheetTheme.backgroundColor,
+        elevation:
+            elevation ?? sheetTheme.modalElevation ?? sheetTheme.elevation,
+        shape: shape,
+        clipBehavior: clipBehavior,
+        isScrollControlled: isScrollControlled,
+        enableDrag: enableDrag,
       ),
     );
     if (theme != null) bottomSheet = Theme(data: theme!, child: bottomSheet);
