@@ -82,8 +82,7 @@ class GetModalBottomSheetRoute<T> extends PopupRoute<T> {
       context: context,
       removeTop: removeTop,
       child: Padding(
-        padding:
-            EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+        padding: EdgeInsets.zero,
         child: _GetModalBottomSheet<T>(
           route: this,
           backgroundColor: backgroundColor ??
