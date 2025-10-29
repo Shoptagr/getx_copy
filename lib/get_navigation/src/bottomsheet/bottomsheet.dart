@@ -21,6 +21,7 @@ class GetModalBottomSheetRoute<T> extends PopupRoute<T> {
     RouteSettings? settings,
     this.enterBottomSheetDuration = const Duration(milliseconds: 250),
     this.exitBottomSheetDuration = const Duration(milliseconds: 200),
+    this.padding,
   }) : super(settings: settings) {
     RouterReportManager.reportCurrentRoute(this);
   }
@@ -40,6 +41,7 @@ class GetModalBottomSheetRoute<T> extends PopupRoute<T> {
   final Duration exitBottomSheetDuration;
   // remove safearea from top
   final bool removeTop;
+  final EdgeInsets? padding;
 
   @override
   Duration get transitionDuration => const Duration(milliseconds: 700);
@@ -81,17 +83,21 @@ class GetModalBottomSheetRoute<T> extends PopupRoute<T> {
     Widget bottomSheet = MediaQuery.removePadding(
       context: context,
       removeTop: removeTop,
-      child: _GetModalBottomSheet<T>(
-        route: this,
-        backgroundColor: backgroundColor ??
-            sheetTheme.modalBackgroundColor ??
-            sheetTheme.backgroundColor,
-        elevation:
-            elevation ?? sheetTheme.modalElevation ?? sheetTheme.elevation,
-        shape: shape,
-        clipBehavior: clipBehavior,
-        isScrollControlled: isScrollControlled,
-        enableDrag: enableDrag,
+      child: Padding(
+        padding: padding ??
+            EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+        child: _GetModalBottomSheet<T>(
+          route: this,
+          backgroundColor: backgroundColor ??
+              sheetTheme.modalBackgroundColor ??
+              sheetTheme.backgroundColor,
+          elevation:
+              elevation ?? sheetTheme.modalElevation ?? sheetTheme.elevation,
+          shape: shape,
+          clipBehavior: clipBehavior,
+          isScrollControlled: isScrollControlled,
+          enableDrag: enableDrag,
+        ),
       ),
     );
     if (theme != null) bottomSheet = Theme(data: theme!, child: bottomSheet);
